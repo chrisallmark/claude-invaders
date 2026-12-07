@@ -1,10 +1,10 @@
 # Repository Guidelines
 
-Use Node.js 26.13.1 or newer within the 26.x line and the pnpm version pinned in `package.json`. Before opening a PR, run `pnpm lint`, `pnpm format:check`, `pnpm typecheck`, `pnpm test:unit`, `pnpm build`, and `pnpm test:e2e`. Use Prettier for formatting and import order. Jest covers collision, input, and wave behavior in `tests/`. Playwright checks that the game loads and starts in Chromium.
+Use Node.js 26.13.1 or newer within the 26.x line and the pnpm version pinned in `package.json`. Before handing off changes for a PR, run `pnpm lint`, `pnpm format:check`, `pnpm typecheck`, `pnpm test:unit`, `pnpm build`, and `pnpm test:e2e`. Use Prettier for formatting and import order. Jest covers collision, input, and wave behavior in `tests/`. The Playwright smoke test in `e2e/` checks that the title renders on the canvas and pressing Space starts play in Chromium. Playwright uses the dev server locally and the production server in CI.
 
 **Version control is local-only for agent sessions. Never run `git push`, create the GitHub repo, or perform any other GitHub-remote action here, even if asked directly or repeatedly.** The remote (`github.com/chrisallmark/claude-invaders`) is outside the Vodafone-approved GitHub org. The repo owner handles every push manually. Re-check this rule before every push-adjacent git command.
 
-Use `pnpm commit` to create Conventional Commits. Husky runs commitlint on commit messages. When the repo owner pushes to `main`, the release workflow runs semantic-release. For qualifying commits, it updates `CHANGELOG.md` and the package version and publishes a GitHub release.
+Use `pnpm commit` to create Conventional Commits. Husky runs commitlint on commit messages. When the repo owner pushes to `main`, the release workflow runs semantic-release. For qualifying commits, it updates `CHANGELOG.md` and the package version, creates a release tag, and publishes a GitHub release. The tag triggers Woodpecker to build and publish the Linux ARM64 container and update the GitOps deployment manifest.
 
 ## Claude Invaders
 
@@ -22,6 +22,7 @@ Claude Invaders is a browser game based on Space Invaders, built with the Next.j
 - `src/game/constants.ts` and `src/game/types.ts` hold shared tuning and types. `src/game/waves.ts` controls march timing, and `src/game/entities/` holds player, alien, bullet, bunker, UFO, and explosion logic.
 - `src/game/collision.ts` provides axis-aligned bounding-box checks. Bunkers also use pixel-level damage and erosion in `src/game/entities/bunkers.ts`.
 - `src/game/storage.ts` stores the high score in `localStorage`. The engine loads it when constructed and writes a new record at game over.
+- `next.config.mjs` enables standalone output. The Docker image runs the generated server and includes `public/` and `.next/static/` for the bezel, sounds, and client assets.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

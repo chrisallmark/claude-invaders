@@ -49,11 +49,20 @@ Open [http://localhost:3000](http://localhost:3000) to play.
 | `pnpm test:e2e`           | Run the Playwright Chromium smoke test           |
 | `pnpm commit`             | Create a Conventional Commit                     |
 
-Install Chromium for Playwright with `pnpm exec playwright install chromium`. Playwright starts the dev server locally. In CI, run `pnpm build` first so Playwright can start the production server.
+Install Chromium for Playwright with `pnpm exec playwright install chromium`. The smoke test checks that the canvas renders the title screen and pressing Space shows the player cannon. Playwright uses the dev server locally and reuses an existing server on port 3000 if available. With `CI` set, run `pnpm build` first so Playwright can start the production server.
 
 ## Production
 
 Run `pnpm build` and then `pnpm start` to serve the production build locally. Next.js prerenders the game page, and gameplay runs in the browser.
+
+The Dockerfile packages the standalone Next.js server with the static assets and runs on port 3000. To try the container locally, run the following from the repository root.
+
+```bash
+docker build -t claude-invaders .
+docker run --rm -p 3000:3000 claude-invaders
+```
+
+The release workflow runs semantic-release on pushes to `main`. Release tags trigger Woodpecker to publish a Linux ARM64 image and update the GitOps deployment manifest.
 
 ## Credits
 
