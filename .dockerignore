@@ -1,0 +1,8 @@
+*.log
+.DS_Store
+.env*
+.git
+.next
+.pnpm-store
+.vercel
+node_modules
