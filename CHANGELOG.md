@@ -1,3 +1,9 @@
+## [1.0.5](https://github.com/chrisallmark/claude-invaders/compare/v1.0.4...v1.0.5) (2026-12-07)
+
+### Bug Fixes
+
+* refactor ([c6d2d1e](https://github.com/chrisallmark/claude-invaders/commit/c6d2d1e87489f527d248b86e37e27b46cd61d4ac))
+
 ## [1.0.4](https://github.com/chrisallmark/claude-invaders/compare/v1.0.3...v1.0.4) (2026-12-07)
 
 ### Bug Fixes
