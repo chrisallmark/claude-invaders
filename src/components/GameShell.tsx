@@ -6,6 +6,7 @@ import { CANVAS_HEIGHT, CANVAS_WIDTH, FIXED_STEP_MS } from "@/game/constants";
 import { GameEngine } from "@/game/engine";
 import { InputManager } from "@/game/input";
 import TouchControls from "@/components/TouchControls";
+import styles from "./GameShell.module.css";
 
 // The bezel background image and where the game screen sits within it, all
 // measured against the image's native pixel dimensions so the overlay stays
@@ -78,28 +79,30 @@ export default function GameShell() {
   }, [inputManager, audioManager]);
 
   return (
-    <>
-      <div style={{ position: "relative", height: "100vh", display: "inline-block" }}>
-        {/* eslint-disable-next-line @next/next/no-img-element -- fixed decorative background, no responsive srcset needed */}
-        <img
-          src="/images/claude-invaders.png"
-          alt=""
-          draggable={false}
-          style={{ height: "100%", width: "auto", display: "block", pointerEvents: "none", userSelect: "none" }}
-        />
-        <canvas
-          ref={canvasRef}
-          style={{
-            position: "absolute",
-            top: screenTopPct,
-            left: screenLeftPct,
-            width: screenWidthPct,
-            height: screenHeightPct,
-            imageRendering: "pixelated",
-          }}
-        />
+    <main className={styles.shell}>
+      <div className={styles.stage}>
+        <div className={styles.cabinet}>
+          {/* eslint-disable-next-line @next/next/no-img-element -- fixed decorative background, no responsive srcset needed */}
+          <img
+            src="/images/claude-invaders.png"
+            alt=""
+            draggable={false}
+            style={{ height: "100%", width: "auto", display: "block", pointerEvents: "none", userSelect: "none" }}
+          />
+          <canvas
+            ref={canvasRef}
+            style={{
+              position: "absolute",
+              top: screenTopPct,
+              left: screenLeftPct,
+              width: screenWidthPct,
+              height: screenHeightPct,
+              imageRendering: "pixelated",
+            }}
+          />
+        </div>
       </div>
       <TouchControls inputManager={inputManager} />
-    </>
+    </main>
   );
 }

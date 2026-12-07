@@ -74,11 +74,13 @@ export class GameEngine {
   private alienFireTimer = 0;
   private ufoSpawnTimer = 0;
   private shotsFired = 0;
-  private awaitingFireRelease = false;
+  private lastFirePress: number;
+  private startFirePress = 0;
 
   constructor(input: InputState, audio: AudioManager) {
     this.input = input;
     this.audio = audio;
+    this.lastFirePress = input.firePresses;
     this.resetEntities();
   }
 
@@ -95,22 +97,24 @@ export class GameEngine {
     this.alienFireTimer = randomBetween(ALIEN_FIRE_INTERVAL_MIN_MS, ALIEN_FIRE_INTERVAL_MAX_MS);
     this.ufoSpawnTimer = UFO_SPAWN_INTERVAL_MS;
     this.shotsFired = 0;
-    this.awaitingFireRelease = false;
     this.audio.stopUfoLoop();
   }
 
   update(dtMs: number): void {
+    const firePressed = this.input.firePresses !== this.lastFirePress;
+    this.lastFirePress = this.input.firePresses;
+
     if (this.state === "attract") {
-      if (this.input.fire) {
+      if (firePressed) {
         this.state = "playing";
         // The same press that started the game shouldn't also fire a shot.
-        this.awaitingFireRelease = true;
+        this.startFirePress = this.lastFirePress;
       }
       return;
     }
 
     if (this.state === "gameover") {
-      if (this.input.fire) {
+      if (firePressed) {
         this.resetEntities();
         this.state = "attract";
       }
@@ -124,9 +128,11 @@ export class GameEngine {
       }
     } else {
       updatePlayer(this.player, this.input, dtMs);
-      if (this.awaitingFireRelease) {
-        if (!this.input.fire) this.awaitingFireRelease = false;
-      } else if (this.input.fire && spawnPlayerBullet(this.playerBullets, this.player)) {
+      if (
+        this.input.fire &&
+        this.lastFirePress !== this.startFirePress &&
+        spawnPlayerBullet(this.playerBullets, this.player)
+      ) {
         this.shotsFired += 1;
         this.audio.playOneShot("shoot");
       }

@@ -1,0 +1,19 @@
+.shell {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100dvh;
+}
+
+.stage {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  container-type: size;
+}
+
+.cabinet {
+  position: relative;
+  width: min(100cqw, 100cqh);
+  aspect-ratio: 1;
+}

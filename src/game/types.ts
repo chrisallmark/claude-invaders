@@ -5,6 +5,7 @@ export type InputState = {
   left: boolean;
   right: boolean;
   fire: boolean;
+  firePresses: number;
 };
 
 export type Player = {
