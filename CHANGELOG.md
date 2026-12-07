@@ -1,3 +1,9 @@
+## [1.0.2](https://github.com/chrisallmark/claude-invaders/compare/v1.0.1...v1.0.2) (2026-12-07)
+
+### Bug Fixes
+
+* add dockerfile ([bb5177c](https://github.com/chrisallmark/claude-invaders/commit/bb5177c59fc96229068392f1916302ec8403e104))
+
 ## [1.0.1](https://github.com/chrisallmark/claude-invaders/compare/v1.0.0...v1.0.1) (2026-12-07)
 
 ### Bug Fixes
