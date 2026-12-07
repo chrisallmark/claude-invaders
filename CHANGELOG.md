@@ -1,3 +1,9 @@
+## [1.0.1](https://github.com/chrisallmark/claude-invaders/compare/v1.0.0...v1.0.1) (2026-12-07)
+
+### Bug Fixes
+
+* add woodpecker.yaml ([5eae409](https://github.com/chrisallmark/claude-invaders/commit/5eae40981452de6284c5cb46c7295324da51cbc6))
+
 ## 1.0.0 (2026-12-07)
 
 ### Bug Fixes
