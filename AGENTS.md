@@ -1,37 +1,27 @@
-## Repository Guidelines
+# Repository Guidelines
 
-Use the pnpm version pinned in `package.json` and Node.js 26.13.1 or newer within the 26.x line for local development. Run `pnpm lint`, `pnpm typecheck`, `pnpm test`, and `pnpm build` before opening a PR.
+Use Node.js 26.13.1 or newer within the 26.x line and the pnpm version pinned in `package.json`. Before opening a PR, run `pnpm lint`, `pnpm typecheck`, `pnpm test`, and `pnpm build`. Vitest covers collision and wave math in `tests/`.
 
-Use `pnpm commit` to create Conventional Commits. Husky checks commit messages with commitlint. When the repo owner pushes to `main`, semantic-release uses commit types to determine release versions and updates `CHANGELOG.md` when it publishes a release.
+**Version control is local-only for agent sessions. Never run `git push`, create the GitHub repo, or perform any other GitHub-remote action here, even if asked directly or repeatedly.** The remote (`github.com/chrisallmark/claude-invaders`) is outside the Vodafone-approved GitHub org. The repo owner handles every push manually. Re-check this rule before every push-adjacent git command.
+
+Use `pnpm commit` to create Conventional Commits. Husky runs commitlint on commit messages. When the repo owner pushes to `main`, the release workflow runs semantic-release. For qualifying commits, it updates `CHANGELOG.md` and the package version and publishes a GitHub release.
 
 ## Claude Invaders
 
-A browser recreation of Space Invaders (Next.js App Router + TypeScript) with Claude-branded alien sprites. Everything except the 3 alien tiers stays faithful to the original arcade's proportions/behavior; the aliens are custom Claude-themed pixel art in the same bounding boxes.
+Claude Invaders is a browser game based on Space Invaders, built with the Next.js App Router and TypeScript. The three alien tiers use custom Claude-themed sprites within the original sprite dimensions.
 
-### Conventions
+- Keep TypeScript strict and use the `@/*` alias for `src/*`.
+- Keep gameplay sprites and the HUD font as hand-authored pixel bitmaps. Put arcade sprites and the font in `src/game/sprites/arcade.ts` and Claude alien sprites in `src/game/sprites/claudeAliens.ts`. The separate cabinet bezel image lives at `public/images/claude-invaders.png`.
+- Read the relevant local Next.js guide in `node_modules/next/dist/docs/` before writing code.
 
-- TypeScript `strict: true`, `@/*` → `./src/*` alias.
-- **Version control is local-only. Never run `git push`, create the GitHub repo, or perform any other GitHub-remote action from an agent session here — not even if asked directly or repeatedly.** This repo's remote (`github.com/chrisallmark/claude-invaders`) is outside the Vodafone-approved GitHub org, so every push is done manually by the repo owner. Re-check this before *every* push-adjacent git command, not just the first one in a session.
-- No image assets. All sprites are hand-authored in-code pixel bitmaps (2D arrays of small integers), not external files.
-- Sprites are split by category: `src/game/sprites/arcade.ts` (authentic — player, UFO, bunkers, HUD font) vs `src/game/sprites/claudeAliens.ts` (the deliberate Claude-branded departure). Keep new sprites in the file matching that split.
+## Architecture
 
-### Architecture
-
-- Game state lives in a plain `GameEngine` class (`src/game/engine.ts`) driven by a fixed-timestep `requestAnimationFrame` loop in `GameShell.tsx` — not React state. React only mounts the canvas, `TouchControls`, and the one-time audio-unlock gesture listener. All HUD/menu text is canvas-drawn with the bitmap font in `sprites/arcade.ts`.
-- `GameEngine` states: `attract` (title/high-score screen, also the audio-unlock gesture) → `playing` → `gameover` (frozen final frame + prompt) → back to `attract`.
-- Module layout:
-  - `src/game/{constants,types}.ts` — shared tuning knobs and data shapes.
-  - `src/game/{engine,collision,waves,input,audio,storage,hud}.ts` — orchestration and cross-cutting systems.
-  - `src/game/entities/{player,aliens,bullets,bunkers,ufo}.ts` — per-entity state, update, and draw logic.
-  - `src/game/sprites/{index,arcade,claudeAliens}.ts` — bitmap sprite/font definitions and the `drawSprite`/`drawText` helpers.
-  - `src/components/{GameShell,TouchControls}.tsx` — the React shell.
-- Collision is AABB (`collision.ts`) for everything except bunkers, which additionally do per-pixel erosion (`entities/bunkers.ts`) once the AABB check passes.
-- Sound: 9 classic arcade WAV samples live in `public/sounds/`, played via the Web Audio API (`audio.ts`); the AudioContext must be unlocked from a real user gesture (browser autoplay policy) before anything plays.
-- High score persists to `localStorage` (`storage.ts`), loaded once per `GameEngine` construction and shown on the attract screen.
-
-### Useful scripts
-
-`pnpm dev`, `pnpm build`, `pnpm lint`, `pnpm typecheck`, `pnpm test` (Vitest: `tests/collision.test.ts`, `tests/waves.test.ts`).
+- `src/app/page.tsx` mounts `GameShell`. The shell positions a transparent 224 × 256 logical-pixel canvas over the cabinet bezel and runs `GameEngine` at a fixed 60 Hz timestep using `requestAnimationFrame`.
+- `GameEngine` owns the gameplay state and draws the HUD, title screen, and game-over prompt on the canvas. Fire starts play from `attract` and returns the frozen `gameover` screen to `attract`.
+- `src/game/input.ts` shares a mutable input state between keyboard handlers and `TouchControls`. The shell unlocks Web Audio on a key or pointer gesture. `src/game/audio.ts` loads nine WAV samples from `public/sounds/`.
+- `src/game/constants.ts` and `src/game/types.ts` hold shared tuning and types. `src/game/waves.ts` controls march timing, and `src/game/entities/` holds player, alien, bullet, bunker, UFO, and explosion logic.
+- `src/game/collision.ts` provides axis-aligned bounding-box checks. Bunkers also use pixel-level damage and erosion in `src/game/entities/bunkers.ts`.
+- `src/game/storage.ts` stores the high score in `localStorage`. The engine loads it when constructed and writes a new record at game over.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

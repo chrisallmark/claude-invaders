@@ -1,27 +1,28 @@
 # Claude Invaders
 
-A browser recreation of the classic 1978 arcade game **Space Invaders**, built with Next.js and TypeScript, where the alien sprites are redesigned as Claude-branded pixel-art characters. The rest of the game — player cannon, mystery UFO, destructible bunkers, and HUD — stays faithful to the original arcade's proportions and feel, rendered as a transparent overlay on top of a Claude-themed cabinet bezel background.
+Claude Invaders is a browser game based on the 1978 arcade classic **Space Invaders**, built with Next.js and TypeScript. Three tiers of Claude-themed aliens face off against a player cannon, with destructible bunkers and a mystery UFO.
 
-Everything is rendered on a single `<canvas>` from hand-authored pixel bitmaps defined in code — there are no image assets.
+The game and HUD are drawn from hand-authored pixel bitmaps on a transparent canvas over the cabinet bezel image.
 
 ## Controls
 
-| Action | Keyboard          | Touch                    |
-| ------ | ----------------- | ------------------------- |
-| Move   | Arrow keys / A, D | ◀ / ▶ on-screen buttons   |
-| Fire   | Space             | ● on-screen button        |
+| Action | Keyboard                    | Touch                   |
+| ------ | --------------------------- | ----------------------- |
+| Move   | Left / Right arrows or A / D | ◀ / ▶ on-screen buttons |
+| Fire   | Space                       | ● on-screen button      |
 
-Press fire on the title screen to start. On game over, press fire again to return to the title screen.
+Press fire on the title screen to start. On game over, press fire again to return to the title screen. Touch controls appear on devices with a coarse pointer.
 
 ## Gameplay
 
-- Classic wave loop: a 5×11 grid of aliens marches in lock-step, speeding up as fewer remain and dropping a row closer each time it hits a screen edge. Clearing a wave spawns a new, faster one.
-- 4 destructible bunkers erode where they're hit (by either side, or by aliens marching through them) and let bullets tunnel through existing holes.
-- A mystery UFO crosses the top periodically for a random bonus (50/100/150/300 points).
-- 3 lives, a bonus life at 1500 points, and a persisted high score (stored in your browser's `localStorage`).
-- Game over when you run out of lives or the alien formation reaches your row.
+- A 5 × 11 alien formation drops a row at each screen edge and speeds up as aliens are destroyed. Clearing a wave restores the four bunkers and starts a faster wave.
+- Shots from either side erode the bunkers and can pass through existing holes. Aliens also carve away bunker pixels as they march through.
+- The mystery UFO awards 50, 100, 150, or 300 points based on the shot count for the current wave.
+- You start with three lives and earn one extra life at 1,500 points. The game ends when you run out of lives or the formation reaches the cannon's row. Your browser saves your high score.
 
 ## Getting started
+
+Use Node.js 26.13.1 or newer within the 26.x line and pnpm 12.26.0, as pinned in `package.json`.
 
 ```bash
 pnpm install
@@ -32,21 +33,22 @@ Open [http://localhost:3000](http://localhost:3000) to play.
 
 ## Scripts
 
-| Script            | Purpose                          |
-| ------------------ | --------------------------------- |
-| `pnpm dev`         | Run the app locally in dev mode   |
-| `pnpm build`       | Production build                  |
-| `pnpm start`       | Serve the production build        |
-| `pnpm lint`        | ESLint                             |
-| `pnpm typecheck`   | TypeScript, no emit                |
-| `pnpm test`        | Vitest (collision + wave math)     |
+| Script           | Purpose                              |
+| ---------------- | ------------------------------------ |
+| `pnpm dev`       | Start the development server         |
+| `pnpm build`     | Build for production                 |
+| `pnpm start`     | Serve the production build           |
+| `pnpm lint`      | Run ESLint                           |
+| `pnpm typecheck` | Check types without emitting files  |
+| `pnpm test`      | Run the collision and wave tests     |
+| `pnpm commit`    | Create a Conventional Commit         |
 
-## Deployment
+## Production
 
-This is a standard Next.js App Router project with no server-side requirements — it builds to a fully static page and deploys to [Vercel](https://vercel.com) with zero extra configuration.
+Run `pnpm build` and then `pnpm start` to serve the production build locally. Next.js prerenders the game page, and gameplay runs in the browser.
 
 ## Credits
 
-- Original game design: Tomohiro Nishikado / Taito (1978).
+- Tomohiro Nishikado and Taito designed the original game (1978).
 - Arcade sound effects sourced from a personal archive of the classic 9-sample set (UFO, shoot, explosion, invader-killed, 4-step march, extend-play).
 - Alien character art and "Claude Invaders" theming created for this project.
