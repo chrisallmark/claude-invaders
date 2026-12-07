@@ -50,7 +50,9 @@ export const UFO_MIN_ALIVE_ALIENS = 8;
 // lookup table indexed by a per-wave running count of every shot the player
 // fires, wrapping every 15 shots (a 16th value, 50, exists in the ROM but is
 // unreachable since the loop wraps at 15).
-export const UFO_SCORE_TABLE = [100, 50, 50, 100, 150, 100, 100, 50, 300, 100, 100, 100, 50, 150, 100] as const;
+export const UFO_SCORE_TABLE = [
+  100, 50, 50, 100, 150, 100, 100, 50, 300, 100, 100, 100, 50, 150, 100,
+] as const;
 
 export const SCORE_BY_TIER: Record<AlienTier, number> = {
   0: 30,

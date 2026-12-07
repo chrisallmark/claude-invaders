@@ -1,0 +1,25 @@
+# build and test output
+.next
+coverage
+dist
+out
+test-results
+playwright-report
+
+# deps & lockfiles
+node_modules
+pnpm-lock.yaml
+
+# auto-generated
+CHANGELOG.md
+next-env.d.ts
+
+# binary / non-text assets
+public
+
+# misc
+.git
+.pnpm-store
+.vercel
+.vscode
+.husky/_

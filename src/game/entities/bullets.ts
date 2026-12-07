@@ -1,12 +1,22 @@
-import { ALIEN_BULLET_SPEED, BULLET_PIXEL_SIZE, CANVAS_HEIGHT, PLAYER_BULLET_SPEED } from "@/game/constants";
 import type { Rect } from "@/game/collision";
+import {
+  ALIEN_BULLET_SPEED,
+  BULLET_PIXEL_SIZE,
+  CANVAS_HEIGHT,
+  PLAYER_BULLET_SPEED,
+} from "@/game/constants";
 import type { Bullet, Player } from "@/game/types";
 
 const BULLET_WIDTH = 1;
 const BULLET_HEIGHT = 4;
 
 export function createBulletPool(size: number): Bullet[] {
-  return Array.from({ length: size }, () => ({ x: 0, y: 0, vy: 0, active: false }));
+  return Array.from({ length: size }, () => ({
+    x: 0,
+    y: 0,
+    vy: 0,
+    active: false,
+  }));
 }
 
 // Classic arcade rule: only one player bullet may be on screen at a time.
@@ -55,7 +65,11 @@ export function bulletRect(bullet: Bullet): Rect {
   };
 }
 
-export function drawBullets(ctx: CanvasRenderingContext2D, pool: Bullet[], color: string): void {
+export function drawBullets(
+  ctx: CanvasRenderingContext2D,
+  pool: Bullet[],
+  color: string,
+): void {
   ctx.fillStyle = color;
   for (const bullet of pool) {
     if (!bullet.active) continue;

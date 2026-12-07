@@ -6,10 +6,10 @@ The game and HUD are drawn from hand-authored pixel bitmaps on a transparent can
 
 ## Controls
 
-| Action | Keyboard                    | Touch                   |
-| ------ | --------------------------- | ----------------------- |
+| Action | Keyboard                     | Touch                   |
+| ------ | ---------------------------- | ----------------------- |
 | Move   | Left / Right arrows or A / D | ◀ / ▶ on-screen buttons |
-| Fire   | Space                       | ● on-screen button      |
+| Fire   | Space                        | ● on-screen button      |
 
 Press fire on the title screen to start. On game over, press fire again to return to the title screen. Touch controls appear on devices with a coarse pointer.
 
@@ -33,15 +33,23 @@ Open [http://localhost:3000](http://localhost:3000) to play.
 
 ## Scripts
 
-| Script           | Purpose                              |
-| ---------------- | ------------------------------------ |
-| `pnpm dev`       | Start the development server         |
-| `pnpm build`     | Build for production                 |
-| `pnpm start`     | Serve the production build           |
-| `pnpm lint`      | Run ESLint                           |
-| `pnpm typecheck` | Check types without emitting files  |
-| `pnpm test`      | Run the collision and wave tests     |
-| `pnpm commit`    | Create a Conventional Commit         |
+| Script                    | Purpose                                          |
+| ------------------------- | ------------------------------------------------ |
+| `pnpm dev`                | Start the development server                     |
+| `pnpm build`              | Build for production                             |
+| `pnpm start`              | Serve the production build                       |
+| `pnpm lint`               | Run ESLint                                       |
+| `pnpm typecheck`          | Check types without emitting files               |
+| `pnpm format`             | Format files with Prettier                       |
+| `pnpm format:check`       | Check formatting and import order                |
+| `pnpm test`               | Run Jest unit tests (alias for `pnpm test:unit`) |
+| `pnpm test:unit`          | Run collision, input, and wave tests             |
+| `pnpm test:unit:watch`    | Run Jest in watch mode                           |
+| `pnpm test:unit:coverage` | Report Jest coverage                             |
+| `pnpm test:e2e`           | Run the Playwright Chromium smoke test           |
+| `pnpm commit`             | Create a Conventional Commit                     |
+
+Install Chromium for Playwright with `pnpm exec playwright install chromium`. Playwright starts the dev server locally. In CI, run `pnpm build` first so Playwright can start the production server.
 
 ## Production
 

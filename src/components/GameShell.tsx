@@ -1,11 +1,13 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+
+import TouchControls from "@/components/TouchControls";
 import { AudioManager } from "@/game/audio";
 import { CANVAS_HEIGHT, CANVAS_WIDTH, FIXED_STEP_MS } from "@/game/constants";
 import { GameEngine } from "@/game/engine";
 import { InputManager } from "@/game/input";
-import TouchControls from "@/components/TouchControls";
+
 import styles from "./GameShell.module.css";
 
 // The bezel background image and where the game screen sits within it, all
@@ -87,7 +89,13 @@ export default function GameShell() {
             src="/images/claude-invaders.png"
             alt=""
             draggable={false}
-            style={{ height: "100%", width: "auto", display: "block", pointerEvents: "none", userSelect: "none" }}
+            style={{
+              height: "100%",
+              width: "auto",
+              display: "block",
+              pointerEvents: "none",
+              userSelect: "none",
+            }}
           />
           <canvas
             ref={canvasRef}

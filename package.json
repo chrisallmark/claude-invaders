@@ -3,25 +3,34 @@
   "version": "1.0.4",
   "private": true,
   "scripts": {
-    "dev": "next dev",
     "build": "next build",
-    "start": "next start",
-    "lint": "eslint .",
-    "typecheck": "tsc --noEmit",
-    "test": "vitest run",
     "commit": "cz",
-    "prepare": "husky"
+    "dev": "next dev",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint": "eslint .",
+    "prepare": "husky",
+    "start": "next start",
+    "test": "pnpm test:unit",
+    "test:e2e": "playwright test",
+    "test:unit": "jest --passWithNoTests",
+    "test:unit:coverage": "jest --coverage",
+    "test:unit:watch": "jest --watch",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "next": "16.5.0",
-    "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "next": "^16.5.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
     "@commitlint/cli": "^21.3.0",
     "@commitlint/config-conventional": "^21.3.0",
+    "@ianvs/prettier-plugin-sort-imports": "^4.7.1",
+    "@playwright/test": "^1.65.2",
     "@semantic-release/changelog": "^7.0.0",
     "@semantic-release/git": "^11.0.1",
+    "@types/jest": "^30.0.0",
     "@types/node": "^26",
     "@types/react": "^19",
     "@types/react-dom": "^19",
@@ -29,11 +38,14 @@
     "conventional-changelog-conventionalcommits": "^10.4.1",
     "cz-conventional-changelog": "^5.0.1",
     "eslint": "^10.16.0",
-    "eslint-config-next": "16.5.0",
+    "eslint-config-next": "^16.5.0",
     "husky": "^9.1.7",
+    "jest": "^30.5.2",
+    "jest-environment-jsdom": "^30.5.2",
+    "prettier": "^3.10.2",
     "semantic-release": "^26.0.1",
-    "typescript": "^6.0.3",
-    "vitest": "^5.1.2"
+    "ts-node": "^10.9.2",
+    "typescript": "^6.0.3"
   },
   "packageManager": "pnpm@12.26.0",
   "config": {

@@ -1,6 +1,6 @@
 # Repository Guidelines
 
-Use Node.js 26.13.1 or newer within the 26.x line and the pnpm version pinned in `package.json`. Before opening a PR, run `pnpm lint`, `pnpm typecheck`, `pnpm test`, and `pnpm build`. Vitest covers collision and wave math in `tests/`.
+Use Node.js 26.13.1 or newer within the 26.x line and the pnpm version pinned in `package.json`. Before opening a PR, run `pnpm lint`, `pnpm format:check`, `pnpm typecheck`, `pnpm test:unit`, `pnpm build`, and `pnpm test:e2e`. Use Prettier for formatting and import order. Jest covers collision, input, and wave behavior in `tests/`. Playwright checks that the game loads and starts in Chromium.
 
 **Version control is local-only for agent sessions. Never run `git push`, create the GitHub repo, or perform any other GitHub-remote action here, even if asked directly or repeatedly.** The remote (`github.com/chrisallmark/claude-invaders`) is outside the Vodafone-approved GitHub org. The repo owner handles every push manually. Re-check this rule before every push-adjacent git command.
 
@@ -25,10 +25,18 @@ Claude Invaders is a browser game based on Space Invaders, built with the Next.j
 
 <!-- BEGIN:nextjs-agent-rules -->
 
-# This is NOT the Next.js you know
+## This is NOT the Next.js you know
 
 This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
 
 This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
 
 <!-- END:nextjs-agent-rules -->
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->

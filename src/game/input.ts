@@ -1,7 +1,12 @@
 import type { InputState } from "@/game/types";
 
 export class InputManager {
-  readonly state: InputState = { left: false, right: false, fire: false, firePresses: 0 };
+  readonly state: InputState = {
+    left: false,
+    right: false,
+    fire: false,
+    firePresses: 0,
+  };
   private readonly pressedKeys = new Set<string>();
   private readonly touch = { left: false, right: false, fire: false };
 
@@ -47,8 +52,14 @@ export class InputManager {
   }
 
   private updateState(): void {
-    this.state.left = this.touch.left || this.pressedKeys.has("ArrowLeft") || this.pressedKeys.has("KeyA");
-    this.state.right = this.touch.right || this.pressedKeys.has("ArrowRight") || this.pressedKeys.has("KeyD");
+    this.state.left =
+      this.touch.left ||
+      this.pressedKeys.has("ArrowLeft") ||
+      this.pressedKeys.has("KeyA");
+    this.state.right =
+      this.touch.right ||
+      this.pressedKeys.has("ArrowRight") ||
+      this.pressedKeys.has("KeyD");
     const fire = this.touch.fire || this.pressedKeys.has("Space");
     if (fire && !this.state.fire) this.state.firePresses += 1;
     this.state.fire = fire;

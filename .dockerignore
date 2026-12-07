@@ -6,3 +6,7 @@
 .pnpm-store
 .vercel
 node_modules
+coverage
+e2e
+playwright-report
+test-results

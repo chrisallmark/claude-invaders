@@ -1,5 +1,12 @@
-import { CANVAS_WIDTH, COLORS, UFO_PIXEL_SIZE, UFO_SCORE_TABLE, UFO_SPEED, UFO_Y } from "@/game/constants";
 import type { Rect } from "@/game/collision";
+import {
+  CANVAS_WIDTH,
+  COLORS,
+  UFO_PIXEL_SIZE,
+  UFO_SCORE_TABLE,
+  UFO_SPEED,
+  UFO_Y,
+} from "@/game/constants";
 import { drawSprite } from "@/game/sprites";
 import { UFO_SHIP } from "@/game/sprites/arcade";
 import type { Ufo } from "@/game/types";
@@ -8,7 +15,12 @@ const UFO_WIDTH = UFO_SHIP[0].length;
 const UFO_HEIGHT = UFO_SHIP.length;
 
 export function createUfo(): Ufo {
-  return { x: -UFO_WIDTH * UFO_PIXEL_SIZE, y: UFO_Y, active: false, direction: 1 };
+  return {
+    x: -UFO_WIDTH * UFO_PIXEL_SIZE,
+    y: UFO_Y,
+    active: false,
+    direction: 1,
+  };
 }
 
 export function spawnUfo(ufo: Ufo, direction: 1 | -1): void {
@@ -27,7 +39,12 @@ export function updateUfo(ufo: Ufo, dtMs: number): void {
 }
 
 export function ufoRect(ufo: Ufo): Rect {
-  return { x: ufo.x, y: ufo.y, width: UFO_WIDTH * UFO_PIXEL_SIZE, height: UFO_HEIGHT * UFO_PIXEL_SIZE };
+  return {
+    x: ufo.x,
+    y: ufo.y,
+    width: UFO_WIDTH * UFO_PIXEL_SIZE,
+    height: UFO_HEIGHT * UFO_PIXEL_SIZE,
+  };
 }
 
 // shotCount is the 1-based count of the shot that just hit the UFO (the
@@ -39,5 +56,8 @@ export function ufoScoreForShotCount(shotCount: number): number {
 
 export function drawUfo(ctx: CanvasRenderingContext2D, ufo: Ufo): void {
   if (!ufo.active) return;
-  drawSprite(ctx, UFO_SHIP, ufo.x, ufo.y, UFO_PIXEL_SIZE, ["transparent", COLORS.red]);
+  drawSprite(ctx, UFO_SHIP, ufo.x, ufo.y, UFO_PIXEL_SIZE, [
+    "transparent",
+    COLORS.red,
+  ]);
 }

@@ -1,4 +1,3 @@
-import { describe, expect, it } from "vitest";
 import { SCORE_BY_TIER, UFO_SCORE_TABLE } from "@/game/constants";
 import { ufoScoreForShotCount } from "@/game/entities/ufo";
 import { marchIntervalMs } from "@/game/waves";
@@ -28,7 +27,9 @@ describe("scoring constants", () => {
   });
 
   it("matches the classic 15-slot UFO score lookup table", () => {
-    expect(UFO_SCORE_TABLE).toEqual([100, 50, 50, 100, 150, 100, 100, 50, 300, 100, 100, 100, 50, 150, 100]);
+    expect(UFO_SCORE_TABLE).toEqual([
+      100, 50, 50, 100, 150, 100, 100, 50, 300, 100, 100, 100, 50, 150, 100,
+    ]);
   });
 });
 

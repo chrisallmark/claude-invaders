@@ -1,9 +1,14 @@
 "use client";
 
 import type { InputManager } from "@/game/input";
+
 import styles from "./TouchControls.module.css";
 
-export default function TouchControls({ inputManager }: { inputManager: InputManager }) {
+export default function TouchControls({
+  inputManager,
+}: {
+  inputManager: InputManager;
+}) {
   return (
     <div className={styles.controls}>
       <button

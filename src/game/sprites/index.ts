@@ -22,7 +22,12 @@ export function drawSprite(
       const value = cells[col];
       if (value === 0) continue;
       ctx.fillStyle = palette[value] ?? palette[1];
-      ctx.fillRect(originX + col * pixelSize, originY + row * pixelSize, pixelSize, pixelSize);
+      ctx.fillRect(
+        originX + col * pixelSize,
+        originY + row * pixelSize,
+        pixelSize,
+        pixelSize,
+      );
     }
   }
 }
@@ -47,6 +52,10 @@ export function drawText(
   }
 }
 
-export function textWidth(text: string, glyphWidth: number, pixelSize: number): number {
+export function textWidth(
+  text: string,
+  glyphWidth: number,
+  pixelSize: number,
+): number {
   return text.length * (glyphWidth + 1) * pixelSize - pixelSize;
 }

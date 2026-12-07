@@ -19,7 +19,10 @@ export function saveHighScoreIfBeaten(score: number): boolean {
   if (typeof window === "undefined") return false;
   if (score <= loadHighScore()) return false;
   try {
-    const record: HighScoreRecord = { score, updatedAt: new Date().toISOString() };
+    const record: HighScoreRecord = {
+      score,
+      updatedAt: new Date().toISOString(),
+    };
     window.localStorage.setItem(HIGH_SCORE_KEY, JSON.stringify(record));
     return true;
   } catch {

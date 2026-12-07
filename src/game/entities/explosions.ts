@@ -33,7 +33,9 @@ const PLAYER_BURST = parseBitmap([
   ".#########.",
   "###########",
 ]);
-const PLAYER_BURST_FLIPPED: Bitmap = PLAYER_BURST.map((row) => [...row].reverse());
+const PLAYER_BURST_FLIPPED: Bitmap = PLAYER_BURST.map((row) =>
+  [...row].reverse(),
+);
 const PLAYER_FLIP_INTERVAL_MS = 100;
 
 const BURST_BY_KIND: Record<ExplosionKind, Bitmap> = {
@@ -48,7 +50,10 @@ const COLOR_BY_KIND: Record<ExplosionKind, string> = {
   alien: COLORS.coral,
 };
 
-function burstDimensions(kind: ExplosionKind): { width: number; height: number } {
+function burstDimensions(kind: ExplosionKind): {
+  width: number;
+  height: number;
+} {
   const bitmap = BURST_BY_KIND[kind];
   return { width: bitmap[0].length, height: bitmap.length };
 }
@@ -78,23 +83,45 @@ export function updateExplosions(list: Explosion[], dtMs: number): void {
   }
 }
 
-export function drawExplosions(ctx: CanvasRenderingContext2D, list: Explosion[]): void {
+export function drawExplosions(
+  ctx: CanvasRenderingContext2D,
+  list: Explosion[],
+): void {
   for (const explosion of list) {
     let bitmap = BURST_BY_KIND[explosion.kind];
     if (explosion.kind === "player") {
-      const flipped = Math.floor(explosion.age / PLAYER_FLIP_INTERVAL_MS) % 2 === 1;
+      const flipped =
+        Math.floor(explosion.age / PLAYER_FLIP_INTERVAL_MS) % 2 === 1;
       bitmap = flipped ? PLAYER_BURST_FLIPPED : PLAYER_BURST;
     }
     const color = COLOR_BY_KIND[explosion.kind];
-    drawSprite(ctx, bitmap, explosion.x, explosion.y, EXPLOSION_PIXEL_SIZE, ["transparent", color]);
+    drawSprite(ctx, bitmap, explosion.x, explosion.y, EXPLOSION_PIXEL_SIZE, [
+      "transparent",
+      color,
+    ]);
 
     if (explosion.label) {
       const { width, height } = burstDimensions(explosion.kind);
-      const labelWidth = textWidth(explosion.label, GLYPH_WIDTH, LABEL_PIXEL_SIZE);
+      const labelWidth = textWidth(
+        explosion.label,
+        GLYPH_WIDTH,
+        LABEL_PIXEL_SIZE,
+      );
       const labelHeight = GLYPH_HEIGHT * LABEL_PIXEL_SIZE;
-      const labelX = explosion.x + (width * EXPLOSION_PIXEL_SIZE) / 2 - labelWidth / 2;
-      const labelY = explosion.y + (height * EXPLOSION_PIXEL_SIZE) / 2 - labelHeight / 2;
-      drawText(ctx, explosion.label, labelX, labelY, LABEL_PIXEL_SIZE, COLORS.white, FONT, GLYPH_WIDTH);
+      const labelX =
+        explosion.x + (width * EXPLOSION_PIXEL_SIZE) / 2 - labelWidth / 2;
+      const labelY =
+        explosion.y + (height * EXPLOSION_PIXEL_SIZE) / 2 - labelHeight / 2;
+      drawText(
+        ctx,
+        explosion.label,
+        labelX,
+        labelY,
+        LABEL_PIXEL_SIZE,
+        COLORS.white,
+        FONT,
+        GLYPH_WIDTH,
+      );
     }
   }
 }

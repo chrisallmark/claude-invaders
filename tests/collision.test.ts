@@ -1,4 +1,3 @@
-import { describe, expect, it } from "vitest";
 import { aabbOverlap } from "@/game/collision";
 import { BUNKER_PIXEL_SIZE } from "@/game/constants";
 import { damageBunkerAt } from "@/game/entities/bunkers";
@@ -6,15 +5,30 @@ import type { Bunker } from "@/game/types";
 
 describe("aabbOverlap", () => {
   it("detects overlapping rectangles", () => {
-    expect(aabbOverlap({ x: 0, y: 0, width: 10, height: 10 }, { x: 5, y: 5, width: 10, height: 10 })).toBe(true);
+    expect(
+      aabbOverlap(
+        { x: 0, y: 0, width: 10, height: 10 },
+        { x: 5, y: 5, width: 10, height: 10 },
+      ),
+    ).toBe(true);
   });
 
   it("detects non-overlapping rectangles", () => {
-    expect(aabbOverlap({ x: 0, y: 0, width: 10, height: 10 }, { x: 20, y: 20, width: 10, height: 10 })).toBe(false);
+    expect(
+      aabbOverlap(
+        { x: 0, y: 0, width: 10, height: 10 },
+        { x: 20, y: 20, width: 10, height: 10 },
+      ),
+    ).toBe(false);
   });
 
   it("treats edge-touching rectangles as not overlapping", () => {
-    expect(aabbOverlap({ x: 0, y: 0, width: 10, height: 10 }, { x: 10, y: 0, width: 10, height: 10 })).toBe(false);
+    expect(
+      aabbOverlap(
+        { x: 0, y: 0, width: 10, height: 10 },
+        { x: 10, y: 0, width: 10, height: 10 },
+      ),
+    ).toBe(false);
   });
 });
 
@@ -29,7 +43,11 @@ function makeSolidBunker(): Bunker {
 describe("damageBunkerAt", () => {
   it("erodes a 3x3 neighborhood around a solid hit and reports the hit", () => {
     const bunker = makeSolidBunker();
-    const hit = damageBunkerAt(bunker, 2 * BUNKER_PIXEL_SIZE, 2 * BUNKER_PIXEL_SIZE);
+    const hit = damageBunkerAt(
+      bunker,
+      2 * BUNKER_PIXEL_SIZE,
+      2 * BUNKER_PIXEL_SIZE,
+    );
 
     expect(hit).toBe(true);
     expect(bunker.pixels[1][1]).toBe(0);
@@ -42,7 +60,11 @@ describe("damageBunkerAt", () => {
     const bunker = makeSolidBunker();
     bunker.pixels[2][2] = 0;
 
-    const hit = damageBunkerAt(bunker, 2 * BUNKER_PIXEL_SIZE, 2 * BUNKER_PIXEL_SIZE);
+    const hit = damageBunkerAt(
+      bunker,
+      2 * BUNKER_PIXEL_SIZE,
+      2 * BUNKER_PIXEL_SIZE,
+    );
 
     expect(hit).toBe(false);
   });
