@@ -1,3 +1,9 @@
+## [1.0.6](https://github.com/chrisallmark/claude-invaders/compare/v1.0.5...v1.0.6) (2026-12-08)
+
+### Bug Fixes
+
+* address vulnerabilities ([53df800](https://github.com/chrisallmark/claude-invaders/commit/53df800e38fd2d0611acbb6903dc561d9760d0c8))
+
 ## [1.0.5](https://github.com/chrisallmark/claude-invaders/compare/v1.0.4...v1.0.5) (2026-12-07)
 
 ### Bug Fixes
